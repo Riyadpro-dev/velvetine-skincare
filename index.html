@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELVETINE Skincare — UI/UX Concept</title>
+<meta name="description" content="Velvetine Skincare — a UI/UX concept website design by Riyadreacts. Radiant skin, bottled.">
+<style>
+@font-face{font-family:'Playfair';src:url('assets/Playfair.ttf') format('truetype');font-weight:400 900}
+@font-face{font-family:'Playfair';src:url('assets/Playfair-Italic.ttf') format('truetype');font-weight:400 900;font-style:italic}
+@font-face{font-family:'Jost';src:url('assets/Jost.ttf') format('truetype');font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#b3122e;--red2:#e0342c;--coral:#f2604c;--peach:#ffb59d;--cream:#fff6f0;--ink:#2b0d12;--mut:#7a4a50}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.eyebrow{letter-spacing:.34em;font-size:11px;font-weight:600;text-transform:uppercase}
+h1,h2{font-family:'Playfair',serif;font-weight:560;line-height:1.04}
+h2{font-size:clamp(36px,4.6vw,58px)}
+h2 em{font-style:italic;color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--red);font-weight:600;font-size:14px;letter-spacing:.06em;padding:14px 28px;border-radius:999px;transition:.25s;box-shadow:0 12px 30px rgba(90,0,16,.25)}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--red);color:#fff;box-shadow:0 12px 30px rgba(179,18,46,.35)}
+.btn.ghost{background:transparent;color:var(--red);border:1.5px solid var(--red);box-shadow:none}
+/* HERO */
+.hero{position:relative;color:#fff;background:radial-gradient(1100px 620px at 88% 30%,#ff8a66 0%,rgba(255,138,102,0) 55%),radial-gradient(800px 600px at 0% 100%,#7d0a20 0%,rgba(125,10,32,0) 60%),linear-gradient(115deg,#8f0e26 0%,#c41630 42%,#e8402f 78%,#f2604c 100%);overflow:hidden}
+.hero::after{content:"VELVETINE";position:absolute;left:-10px;bottom:-38px;font-family:'Playfair',serif;font-size:190px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.07);white-space:nowrap;pointer-events:none}
+nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+.logo{font-family:'Playfair',serif;font-size:27px;font-weight:650;letter-spacing:.14em}
+.logo small{display:block;font-family:'Jost';font-size:9px;letter-spacing:.52em;font-weight:500;opacity:.85}
+.links{display:flex;gap:36px;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.links a{opacity:.92;padding-bottom:4px;border-bottom:1.5px solid transparent}
+.links a.on{border-color:#fff;opacity:1}
+.shop{background:#fff;color:var(--red);font-weight:600;font-size:13.5px;padding:11px 22px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
+.hero-grid{position:relative;z-index:4;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:26px 0 0}
+.hero-copy{padding-bottom:70px}
+.hero-copy .eyebrow{display:flex;align-items:center;gap:16px;opacity:.95}
+.hero-copy .eyebrow::after{content:"";width:64px;height:1.5px;background:rgba(255,255,255,.7)}
+h1{font-size:clamp(54px,7.2vw,104px);margin:22px 0 24px}
+h1 em{font-style:italic;font-weight:500}
+.hero-copy p{font-size:17px;line-height:1.65;max-width:440px;color:rgba(255,255,255,.92);font-weight:350}
+.hero-cta{display:flex;gap:16px;align-items:center;margin-top:34px;flex-wrap:wrap}
+.hero-cta .note{font-size:13px;letter-spacing:.08em;opacity:.9}
+.stars{color:#ffd9a8;letter-spacing:3px}
+.hero-photo{position:relative;align-self:end}
+.hero-photo img{width:100%;height:640px;object-fit:cover;object-position:center 18%;border-radius:280px 280px 0 0;box-shadow:0 40px 80px rgba(80,0,14,.45)}
+.badge{position:absolute;left:-56px;bottom:120px;background:rgba(255,246,240,.96);color:var(--ink);border-radius:18px;padding:16px 20px;box-shadow:0 24px 50px rgba(80,0,14,.35);max-width:230px}
+.badge b{font-family:'Playfair',serif;font-size:26px;color:var(--red)}
+.badge span{display:block;font-size:12.5px;color:var(--mut);line-height:1.45;margin-top:2px}
+.chip{position:absolute;right:14px;top:110px;background:rgba(43,13,18,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);padding:9px 16px;border-radius:999px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.concept-tag{position:absolute;z-index:6;left:40px;bottom:22px;background:rgba(43,13,18,.72);color:#ffd9c9;font-size:10.5px;letter-spacing:.24em;padding:7px 14px;border-radius:999px;text-transform:uppercase}
+/* BENEFITS */
+.benefits{background:#fff;border-bottom:1px solid #f3ddd4}
+.benefits .wrap{display:grid;grid-template-columns:repeat(5,1fr);padding-top:30px;padding-bottom:30px}
+.ben{display:flex;gap:13px;align-items:center;justify-content:center;padding:4px 14px;border-right:1px solid #f3ddd4}
+.ben:last-child{border-right:0}
+.ben svg{flex:none}
+.ben b{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.ben span{font-size:12px;color:var(--mut)}
+/* PHILOSOPHY */
+.philo{padding:96px 0 84px}
+.philo-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center}
+.philo .eyebrow{color:var(--red);display:flex;align-items:center;gap:16px}
+.philo .eyebrow::after{content:"";width:56px;height:1.5px;background:var(--red)}
+.philo h2{margin:20px 0 20px}
+.philo p{color:var(--mut);font-size:16.5px;line-height:1.7;max-width:460px;font-weight:350}
+.philo .btn{margin-top:32px}
+.philo-imgs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.philo-imgs img{width:100%;height:400px;object-fit:cover;border-radius:22px}
+.philo-imgs img:last-child{margin-top:44px}
+/* PRODUCTS */
+.products{background:linear-gradient(180deg,#fff 0%,#fff1e9 100%);padding:92px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head .eyebrow{color:var(--red)}
+.sec-head h2{margin-top:16px}
+.sec-head p{color:var(--mut);max-width:380px;line-height:1.65;font-weight:350}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(120,20,40,.10);transition:.3s}
+.card:hover{transform:translateY(-6px)}
+.card .ph{position:relative}
+.card img{width:100%;height:320px;object-fit:cover}
+.card .tag{position:absolute;top:16px;left:16px;background:var(--red);color:#fff;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+.card .body{padding:24px 26px 28px}
+.card h3{font-family:'Playfair',serif;font-size:23px;font-weight:600}
+.card p{color:var(--mut);font-size:14.5px;line-height:1.6;margin:8px 0 18px;font-weight:350}
+.price-row{display:flex;justify-content:space-between;align-items:center}
+.price{font-size:21px;font-weight:600;color:var(--red)}
+.price s{color:#c9a3a8;font-size:15px;font-weight:400;margin-right:8px}
+.add{background:var(--ink);color:#fff;border:0;font-family:'Jost';font-weight:600;font-size:13px;letter-spacing:.08em;padding:11px 20px;border-radius:999px;cursor:pointer}
+/* RITUAL + REVIEWS */
+.ritual{padding:96px 0}
+.ritual-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.ritual img{width:100%;height:520px;object-fit:cover;border-radius:26px}
+.steps{margin-top:36px;display:grid;gap:0}
+.step{display:flex;gap:22px;padding:20px 0;border-top:1px solid #f0d8cf}
+.step:last-child{border-bottom:1px solid #f0d8cf}
+.step b{font-family:'Playfair',serif;font-style:italic;font-size:30px;color:var(--red);line-height:1}
+.step h4{font-size:17px;font-weight:600;letter-spacing:.03em}
+.step p{color:var(--mut);font-size:14.5px;line-height:1.6;font-weight:350}
+.reviews{background:linear-gradient(120deg,#8f0e26,#d92b34 60%,#f2604c);color:#fff;padding:92px 0}
+.reviews h2 em{color:#ffd9a8}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px}
+.rev{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:30px}
+.rev p{font-family:'Playfair',serif;font-size:19px;line-height:1.55;font-style:italic;margin:14px 0 20px}
+.rev b{letter-spacing:.1em;text-transform:uppercase;font-size:12.5px}
+.rev span{display:block;opacity:.8;font-size:12.5px;margin-top:3px}
+footer{background:var(--ink);color:#e8c9c4;padding:64px 0 34px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.14)}
+.foot .logo{color:#fff}
+.foot p{max-width:320px;line-height:1.65;font-weight:350;font-size:14.5px;margin-top:14px}
+.foot h5{color:#fff;letter-spacing:.22em;text-transform:uppercase;font-size:12px;margin-bottom:16px}
+.foot li{list-style:none;margin-bottom:10px;font-size:14.5px}
+.copy{padding-top:26px;font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;opacity:.85}
+@media(max-width:900px){
+ .wrap{padding:0 22px}
+ .links{display:none}
+ .hero-grid{grid-template-columns:1fr;padding-top:10px}
+ .hero-copy{padding-bottom:8px}
+ h1{font-size:58px}
+ .hero-photo img{height:460px;border-radius:200px 200px 0 0}
+ .badge{left:12px;bottom:26px}
+ .chip{top:26px}
+ .concept-tag{left:22px}
+ .benefits .wrap{grid-template-columns:1fr 1fr;gap:18px 0}
+ .ben{justify-content:flex-start;border-right:0}
+ .philo-grid,.ritual-grid{grid-template-columns:1fr;gap:40px}
+ .philo-imgs img{height:280px}
+ .cards,.rev-grid{grid-template-columns:1fr}
+ .ritual img{height:360px}
+ .hero::after{font-size:96px;bottom:-18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <nav>
+   <a class="logo" href="#">Velvetine<small>SKINCARE</small></a>
+   <div class="links"><a class="on" href="#">Home</a><a href="#philosophy">About</a><a href="#products">Products</a><a href="#ritual">Ritual</a><a href="#reviews">Reviews</a></div>
+   <a class="shop" href="#products">Shop Now
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b3122e" stroke-width="2.2"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+   </a>
+  </nav>
+  <div class="hero-grid">
+   <div class="hero-copy">
+    <div class="eyebrow">Radiant skin, always</div>
+    <h1>Beauty,<br><em>Bottled in<br>Crimson.</em></h1>
+    <p>Where botanical science meets quiet luxury — serums and creams crafted to restore glow, firmness and calm to every skin type.</p>
+    <div class="hero-cta">
+     <a class="btn" href="#products">Explore Products
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b3122e" stroke-width="2.2"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+     <div class="note"><span class="stars">★★★★★</span><br>4.9 · 12,400+ reviews</div>
+    </div>
+   </div>
+   <div class="hero-photo">
+    <img src="assets/hero.jpg" alt="Velvetine skincare portrait">
+    <div class="chip">New · Crimson Renewal</div>
+    <div class="badge"><b>92%</b><span>saw visibly brighter skin in 14 days*</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="concept-tag">UI/UX Concept — by Riyadreacts</div>
+</header>
+
+<section class="benefits"><div class="wrap">
+ <div class="ben"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b3122e" stroke-width="1.7"><path d="M5 19C5 10 12 4 20 4c0 8-5 15-13 15"/><path d="M5 19c3-6 7-10 12-12"/></svg><div><b>Natural Ingredients</b><span>Botanical actives</span></div></div>
+ <div class="ben"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b3122e" stroke-width="1.7"><path d="M9 3h6M10 3v6l-5 9a2.4 2.4 0 0 0 2 3.6h10A2.4 2.4 0 0 0 19 18l-5-9V3"/></svg><div><b>Dermatologist Approved</b><span>Clinically tested</span></div></div>
+ <div class="ben"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b3122e" stroke-width="1.7"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><div><b>Visible Results</b><span>In as little as 14 days</span></div></div>
+ <div class="ben"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b3122e" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Gentle on Skin</b><span>All skin types</span></div></div>
+ <div class="ben"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b3122e" stroke-width="1.7"><path d="M12 20.5S3.5 15 3.5 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.5 3.3C20.5 15 12 20.5 12 20.5z"/></svg><div><b>Trusted by Thousands</b><span>40,000+ customers</span></div></div>
+</div></section>
+
+<section class="philo" id="philosophy"><div class="wrap philo-grid">
+ <div>
+  <div class="eyebrow">Our Philosophy</div>
+  <h2>Healthy Skin.<br><em>Naturally Radiant.</em></h2>
+  <p>We believe skincare should feel like a ritual, not a routine. Every Velvetine formula blends cold-pressed botanicals with proven clinical actives — nothing harsh, nothing unnecessary.</p>
+  <a class="btn ghost" href="#ritual">Learn More
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b3122e" stroke-width="2.2"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="philo-imgs">
+  <img src="assets/philo1.jpg" alt="Velvetine cream texture">
+  <img src="assets/philo2.jpg" alt="Velvetine serum dropper">
+ </div>
+</div></section>
+
+<section class="products" id="products"><div class="wrap">
+ <div class="sec-head">
+  <div><div class="eyebrow">The Collection</div><h2>Icons of the <em>Ritual</em></h2></div>
+  <p>Three essentials, one glow. Free shipping over $60 and a 60-day radiance guarantee on every order.</p>
+ </div>
+ <div class="cards">
+  <article class="card"><div class="ph"><img src="assets/prod1.jpg" alt="Crimson Renewal Serum"><span class="tag">Bestseller</span></div>
+   <div class="body"><h3>Crimson Renewal Serum</h3><p>Vitamin C + rosehip concentrate that fades dark spots and restores luminosity overnight.</p>
+   <div class="price-row"><div class="price"><s>$68</s>$54</div><button class="add">ADD TO BAG</button></div></div></article>
+  <article class="card"><div class="ph"><img src="assets/prod2.jpg" alt="Velvet Milk Cleanser"><span class="tag">New</span></div>
+   <div class="body"><h3>Velvet Milk Cleanser</h3><p>A cushiony milk wash that melts makeup and SPF while keeping the skin barrier calm.</p>
+   <div class="price-row"><div class="price">$38</div><button class="add">ADD TO BAG</button></div></div></article>
+  <article class="card"><div class="ph"><img src="assets/prod3.jpg" alt="Cloud Whip Moisturiser"><span class="tag">Limited</span></div>
+   <div class="body"><h3>Cloud Whip Moisturiser</h3><p>Whipped ceramide cream for 72-hour hydration with a soft, never-greasy finish.</p>
+   <div class="price-row"><div class="price"><s>$59</s>$47</div><button class="add">ADD TO BAG</button></div></div></article>
+ </div>
+</div></section>
+
+<section class="ritual" id="ritual"><div class="wrap ritual-grid">
+ <img src="assets/ritual.jpg" alt="Velvetine facial ritual">
+ <div>
+  <div class="eyebrow" style="color:var(--red)">The Evening Ritual</div>
+  <h2 style="margin-top:16px">Three Steps to <em>Morning Glow</em></h2>
+  <div class="steps">
+   <div class="step"><b>01</b><div><h4>Cleanse</h4><p>Massage Velvet Milk over dry skin for sixty seconds, then rinse lukewarm.</p></div></div>
+   <div class="step"><b>02</b><div><h4>Treat</h4><p>Press three drops of Crimson Renewal into damp skin — face, neck, décolletage.</p></div></div>
+   <div class="step"><b>03</b><div><h4>Seal</h4><p>Lock everything in with Cloud Whip and let the actives work while you sleep.</p></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="reviews" id="reviews"><div class="wrap">
+ <div class="eyebrow">Loved Worldwide</div>
+ <h2 style="margin-top:16px">Skin That <em>Speaks</em> for Itself</h2>
+ <div class="rev-grid">
+  <div class="rev"><span class="stars">★★★★★</span><p>“Two weeks in and my makeup artist asked what facial I’d had. It was just the serum.”</p><b>Amelia R.</b><span>Verified buyer · London</span></div>
+  <div class="rev"><span class="stars">★★★★★</span><p>“Sensitive skin, zero irritation. The redness around my nose has finally calmed down.”</p><b>Sofia M.</b><span>Verified buyer · Dubai</span></div>
+  <div class="rev"><span class="stars">★★★★★</span><p>“The packaging, the scent, the glow — it turned my night routine into my favourite ritual.”</p><b>Priya K.</b><span>Verified buyer · Singapore</span></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="foot">
+  <div><a class="logo" href="#">Velvetine<small>SKINCARE</small></a>
+   <p>Botanical science, bottled with intent. Cruelty-free, vegan and made in small batches.</p></div>
+  <div><h5>Shop</h5><ul><li>Serums</li><li>Cleansers</li><li>Moisturisers</li><li>Gift Sets</li></ul></div>
+  <div><h5>Help</h5><ul><li>Shipping &amp; Returns</li><li>Skin Quiz</li><li>FAQ</li><li>Contact</li></ul></div>
+  <div><h5>Visit</h5><ul><li>Flagship — Mayfair, London</li><li>Mon–Sat · 10am–8pm</li><li>hello@velvetine.example</li></ul></div>
+ </div>
+ <div class="copy"><span>© 2026 Velvetine Skincare — UI/UX concept design by Riyadreacts. Not a real store.</span><span>*Concept claim for design purposes.</span></div>
+</div></footer>
+</body>
+</html>
